@@ -1,0 +1,104 @@
+schema: '2.0'
+stages:
+  load_raw:
+    cmd: uv run --no-sync python scripts/load_data.py
+    deps:
+    - path: scripts/load_data.py
+      hash: md5
+      md5: 4ce890063bb6dcf55c5c0a27104b9279
+      size: 791
+    - path: src/pipeline/data.py
+      hash: md5
+      md5: ae1aa3a093fc38245c5c14503f404e16
+      size: 6263
+    - path: src/pipeline/features.py
+      hash: md5
+      md5: efd5f9c9e717d2b063c38c9d4d412328
+      size: 2770
+    outs:
+    - path: data/raw/wdbc.data
+      hash: md5
+      md5: c6dd5a2909808f3a901cf00cfd8dfff0
+      size: 124103
+  preprocess_v1:
+    cmd: uv run --no-sync python scripts/preprocess.py --version v1
+    deps:
+    - path: configs/train.yaml
+      hash: md5
+      md5: 7bcf396bfc7caef3869c82a1fc2d8db9
+      size: 1590
+    - path: data/raw/wdbc.data
+      hash: md5
+      md5: c6dd5a2909808f3a901cf00cfd8dfff0
+      size: 124103
+    - path: scripts/preprocess.py
+      hash: md5
+      md5: 75eb19bbb759a26967840c41db694a4c
+      size: 1690
+    - path: src/pipeline/config.py
+      hash: md5
+      md5: 4c781961a8189362c61d8c9b59307584
+      size: 4813
+    - path: src/pipeline/data.py
+      hash: md5
+      md5: ae1aa3a093fc38245c5c14503f404e16
+      size: 6263
+    - path: src/pipeline/features.py
+      hash: md5
+      md5: efd5f9c9e717d2b063c38c9d4d412328
+      size: 2770
+    params:
+      configs/train.yaml:
+        split:
+          test_size: 0.2
+          val_size: 0.15
+          random_state: 42
+          stratify: true
+          balance_train: true
+    outs:
+    - path: data/processed/v1
+      hash: md5
+      md5: 6edb22e87ba933d7ad4535b3417c691b.dir
+      size: 122369
+      nfiles: 3
+  preprocess_v2:
+    cmd: uv run --no-sync python scripts/preprocess.py --version v2
+    deps:
+    - path: configs/train.yaml
+      hash: md5
+      md5: 7bcf396bfc7caef3869c82a1fc2d8db9
+      size: 1590
+    - path: data/raw/wdbc.data
+      hash: md5
+      md5: c6dd5a2909808f3a901cf00cfd8dfff0
+      size: 124103
+    - path: scripts/preprocess.py
+      hash: md5
+      md5: 75eb19bbb759a26967840c41db694a4c
+      size: 1690
+    - path: src/pipeline/config.py
+      hash: md5
+      md5: 4c781961a8189362c61d8c9b59307584
+      size: 4813
+    - path: src/pipeline/data.py
+      hash: md5
+      md5: ae1aa3a093fc38245c5c14503f404e16
+      size: 6263
+    - path: src/pipeline/features.py
+      hash: md5
+      md5: efd5f9c9e717d2b063c38c9d4d412328
+      size: 2770
+    params:
+      configs/train.yaml:
+        split:
+          test_size: 0.2
+          val_size: 0.15
+          random_state: 42
+          stratify: true
+          balance_train: true
+    outs:
+    - path: data/processed/v2
+      hash: md5
+      md5: 45fc328c5e2b392e979be95ce3400835.dir
+      size: 102558
+      nfiles: 3
