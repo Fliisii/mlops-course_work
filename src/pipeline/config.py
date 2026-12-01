@@ -58,7 +58,7 @@ class SplitConfig(BaseModel):
     balance_train: bool = False
 
     @model_validator(mode="after")
-    def _check_sizes(self) -> "SplitConfig":
+    def _check_sizes(self) -> SplitConfig:
         if self.test_size + self.val_size >= 1:
             raise ValueError("test_size + val_size должен быть меньше 1.0")
         return self
