@@ -34,7 +34,8 @@ def main() -> None:
     raw = ensure_raw(env.abs(env.data_dir) / "raw" / "wdbc.data")
     X, y = load_dataframe(raw)
     split = stratified_split(
-        X, y,
+        X,
+        y,
         test_size=cfg.split.test_size,
         val_size=cfg.split.val_size,
         random_state=cfg.split.random_state,
@@ -47,8 +48,9 @@ def main() -> None:
 
     for part, (Xp, yp) in split.items():
         pos = int(yp.sum())
-        print(f"[preprocess {args.version}] {part}: n={len(Xp)} "
-              f"malignant={pos} ({pos / len(yp):.2%})")
+        print(
+            f"[preprocess {args.version}] {part}: n={len(Xp)} malignant={pos} ({pos / len(yp):.2%})"
+        )
 
 
 if __name__ == "__main__":

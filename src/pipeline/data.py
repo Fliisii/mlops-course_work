@@ -48,9 +48,7 @@ def ensure_raw(raw_path: Path | str) -> Path:
         payload = resp.read()
     zip_sha = hashlib.sha256(payload).hexdigest()
     if zip_sha != SHA256_ZIP:
-        raise ValueError(
-            f"sha256 архива не совпал: ожидался {SHA256_ZIP}, получен {zip_sha}"
-        )
+        raise ValueError(f"sha256 архива не совпал: ожидался {SHA256_ZIP}, получен {zip_sha}")
 
     with zipfile.ZipFile(io.BytesIO(payload)) as zf:
         data = zf.read(RAW_FILENAME)
@@ -79,9 +77,15 @@ def load_dataframe(raw_path: Path | str) -> tuple[pd.DataFrame, pd.Series]:
     return X, y
 
 
-def stratified_split(X: pd.DataFrame, y: pd.Series, *, test_size: float,
-                     val_size: float, random_state: int,
-                     stratify: bool = True) -> dict[str, tuple]:
+def stratified_split(
+    X: pd.DataFrame,
+    y: pd.Series,
+    *,
+    test_size: float,
+    val_size: float,
+    random_state: int,
+    stratify: bool = True,
+) -> dict[str, tuple]:
     """train/val/test с единым правилом разбиения (стратификация по классу).
 
     Возвращает dict с ключами train/val/test, каждый = (X, y).
@@ -121,8 +125,7 @@ def balance_classes(X: pd.DataFrame, y: pd.Series, random_state: int) -> tuple:
     return X.loc[idx].reset_index(drop=True), y.loc[idx].reset_index(drop=True)
 
 
-def apply_version(split: dict[str, tuple], version: str,
-                  random_state: int) -> dict[str, tuple]:
+def apply_version(split: dict[str, tuple], version: str, random_state: int) -> dict[str, tuple]:
     """Вернуть сплит по версии данных.
 
     v1: как есть (полный train).

@@ -26,7 +26,7 @@ class ModelService:
         self.positive_label = config.positive_label
 
     @classmethod
-    def load(cls, config_path: str | Path | None = None) -> "ModelService":
+    def load(cls, config_path: str | Path | None = None) -> ModelService:
         cfg = load_inference_config(config_path)
         model_path = Path(cfg.model.path)
         if not model_path.exists():

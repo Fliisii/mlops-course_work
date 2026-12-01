@@ -9,8 +9,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import joblib
-from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
