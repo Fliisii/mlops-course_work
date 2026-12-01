@@ -1,0 +1,44 @@
+# --- Виртуальные окружения ---
+.venv/
+venv/
+env/
+
+# --- Кэш Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Данные и модели (большие артефакты не в git; версии ведёт DVC) ---
+/data/raw/
+/data/processed/
+/models/
+*.joblib
+*.pkl
+*.pickle
+
+# --- Трекинг экспериментов (локальные артефакты) ---
+/mlruns/
+/dvc/
+
+# --- DVC локальный кэш (указатели .dvc — в git, кэш — нет) ---
+.dvc/tmp/
+.dvc/cache/
+
+# --- Секреты и локальные настройки ---
+.env
+.env.local
+*.local
+
+# --- Тесты и отчёты ---
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Редакторы / ОС ---
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,34 @@
+# В image не должны попадать локальные/секретные/большие файлы
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Данные и кэш
+/data/raw/
+/data/processed/
+.dvc/tmp/
+.dvc/cache/
+/mlruns/
+
+# Секреты и локальные конфиги
+.env
+.env.local
+*.local
+
+# Тесты / отчёты / CI
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Документация и медиа не нужны в runtime-образе
+docs/
+*.md
+!README.md
+tests/
+demo/
