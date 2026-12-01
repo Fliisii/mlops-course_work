@@ -1,0 +1,13 @@
+# Секция INFERENCE. Использует HTTP-сервис (src/pipeline/api.py).
+# Переключение train -> inference не требует правки кода, только другой конфиг.
+
+preprocess_version: v2
+positive_label: malignant
+
+model:
+  # run_id итогового MLflow-эксперимента. Проставляется автоматически
+  # scripts/train.py после обучения. Если не заполнен — сервис упадёт с
+  # понятной ошибкой (проверка обязательного значения при запуске).
+  run_id: REPLACE_WITH_MLFLOW_RUN_ID
+  path: models/model.joblib   # переносимый путь (относительно корня проекта)
+  version: "1.0.0"

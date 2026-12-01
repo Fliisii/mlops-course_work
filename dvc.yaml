@@ -1,0 +1,39 @@
+stages:
+  load_raw:
+    cmd: uv run --no-sync python scripts/load_data.py
+    deps:
+      - scripts/load_data.py
+      - src/pipeline/data.py
+      - src/pipeline/features.py
+    outs:
+      - data/raw/wdbc.data
+
+  preprocess_v1:
+    cmd: uv run --no-sync python scripts/preprocess.py --version v1
+    deps:
+      - data/raw/wdbc.data
+      - scripts/preprocess.py
+      - src/pipeline/data.py
+      - src/pipeline/config.py
+      - src/pipeline/features.py
+      - configs/train.yaml
+    params:
+      - configs/train.yaml:
+          - split
+    outs:
+      - data/processed/v1
+
+  preprocess_v2:
+    cmd: uv run --no-sync python scripts/preprocess.py --version v2
+    deps:
+      - data/raw/wdbc.data
+      - scripts/preprocess.py
+      - src/pipeline/data.py
+      - src/pipeline/config.py
+      - src/pipeline/features.py
+      - configs/train.yaml
+    params:
+      - configs/train.yaml:
+          - split
+    outs:
+      - data/processed/v2

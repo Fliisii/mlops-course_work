@@ -39,7 +39,7 @@ build-backend = "hatchling.build"
 packages = ["src/pipeline"]
 
 [tool.uv]
-package = true
+package = false
 
 [tool.ruff]
 line-length = 100
