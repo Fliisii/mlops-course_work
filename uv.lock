@@ -205,12 +205,10 @@ wheels = [
 [[package]]
 name = "breast-cancer-ml-service"
 version = "1.0.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
-    { name = "dvc" },
     { name = "fastapi" },
     { name = "joblib" },
-    { name = "mlflow-skinny" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pydantic" },
@@ -227,18 +225,22 @@ dev = [
     { name = "pytest-cov" },
     { name = "ruff" },
 ]
+train = [
+    { name = "dvc" },
+    { name = "mlflow-skinny" },
+]
 ui = [
     { name = "gradio" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "dvc", specifier = ">=3.50,<4.0" },
+    { name = "dvc", marker = "extra == 'train'", specifier = ">=3.50,<4.0" },
     { name = "fastapi", specifier = ">=0.111,<1.0" },
     { name = "gradio", marker = "extra == 'ui'", specifier = ">=4.44,<6.0" },
     { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.27" },
     { name = "joblib", specifier = ">=1.4" },
-    { name = "mlflow-skinny", specifier = ">=2.14,<3.0" },
+    { name = "mlflow-skinny", marker = "extra == 'train'", specifier = ">=2.14,<3.0" },
     { name = "numpy", specifier = ">=1.26,<2.0" },
     { name = "pandas", specifier = ">=2.2,<3.0" },
     { name = "pydantic", specifier = ">=2.7,<3.0" },
@@ -250,7 +252,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.4,<2.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30,<1.0" },
 ]
-provides-extras = ["dev", "ui"]
+provides-extras = ["train", "dev", "ui"]
 
 [[package]]
 name = "brotli"
